@@ -42,7 +42,7 @@ export function AuthFooter({ className, variant = "login" }: AuthFooterProps) {
                 className
             )}
         >
-            By continuing, you agree to Clean&apos;s{" "}
+            By continuing, you agree to Clean's{" "}
             <Link
                 href="/terms"
                 className="underline hover:text-teal-600 transition-colors"

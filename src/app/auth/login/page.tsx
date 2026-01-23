@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -38,6 +39,7 @@ type LoginFormData = z.infer<typeof loginSchema>;
 // ============================================================================
 
 export default function LoginPage() {
+    const router = useRouter();
     const [isLoading, setIsLoading] = React.useState(false);
 
     const {
@@ -59,7 +61,7 @@ export default function LoginPage() {
         // TODO: Replace with actual API call
         await new Promise((resolve) => setTimeout(resolve, 2000));
         console.log("Login attempt:", data);
-        alert("Login successful! (Mock - Connect your API)");
+        router.push("/dashboard");
 
         setIsLoading(false);
     };
@@ -170,7 +172,7 @@ export default function LoginPage() {
                             {/* Sign Up Link */}
                             <div className="mt-6 text-center text-xs sm:text-sm">
                                 <span className="text-muted-foreground">
-                                    Don&apos;t have an account?{" "}
+                                    Don't have an account?{" "}
                                 </span>
                                 <Link
                                     href="/auth/register"
